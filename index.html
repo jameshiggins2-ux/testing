@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FFH KWET mockup</title>
+<style>
+  :root{
+    --accent:#2f6f6f;
+    --accent-dark:#215252;
+    --accent-contrast:#ffffff;
+    --bg:#eef1f4;
+    --card-bg:#ffffff;
+    --text:#1c2330;
+    --muted:#6b7480;
+    --muted-2:#98a0aa;
+    --border:#e2e6ea;
+    --danger:#b3491f;
+    --radius-lg:28px;
+    --radius-md:18px;
+    --radius-sm:12px;
+    --shadow:0 14px 34px -14px rgba(20,30,45,0.22), 0 2px 10px rgba(20,30,45,0.06);
+    color-scheme:light;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .app-shell{
+    min-height:100vh;
+    min-height:100dvh;
+    display:flex;
+    flex-direction:column;
+  }
+
+  /* ---------- Header ---------- */
+  .topbar{
+    padding:18px 20px 8px;
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .campaign{
+    font-size:0.95rem;
+    font-weight:700;
+    letter-spacing:0.01em;
+    line-height:1.25;
+    max-width:70%;
+  }
+  .campaign small{
+    display:block;
+    font-weight:500;
+    color:var(--muted);
+    font-size:0.72rem;
+    margin-top:2px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+  }
+  .timer-badge{
+    font-variant-numeric:tabular-nums;
+    font-size:0.85rem;
+    font-weight:600;
+    color:var(--accent-dark);
+    background:#e4efee;
+    border-radius:999px;
+    padding:6px 12px;
+    white-space:nowrap;
+  }
+  .timer-badge.hidden{visibility:hidden;}
+
+  /* ---------- Progress ---------- */
+  .progress-wrap{
+    padding:2px 20px 14px;
+  }
+  .progress-text{
+    font-size:0.78rem;
+    color:var(--muted);
+    margin-bottom:8px;
+    font-weight:600;
+    letter-spacing:0.02em;
+  }
+  .progress-track{
+    height:6px;
+    background:#dfe4e8;
+    border-radius:999px;
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;
+    background:var(--accent);
+    border-radius:999px;
+    transition:width 220ms ease;
+  }
+
+  /* ---------- Stage / Card ---------- */
+  .stage{
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:12px 18px 28px;
+  }
+  .card{
+    width:100%;
+    max-width:440px;
+    background:var(--card-bg);
+    border-radius:var(--radius-lg);
+    box-shadow:var(--shadow);
+    padding:30px 26px 26px;
+    position:relative;
+    animation:cardIn 220ms ease;
+  }
+  @keyframes cardIn{
+    from{opacity:0; transform:translateY(6px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  .back-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    border:none;
+    background:none;
+    color:var(--muted);
+    font-size:0.85rem;
+    font-weight:600;
+    padding:6px 0 14px;
+    cursor:pointer;
+  }
+  .back-btn:hover{color:var(--text);}
+  .back-btn[disabled]{visibility:hidden;}
+
+  .eyebrow{
+    font-size:0.72rem;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--accent-dark);
+    margin-bottom:8px;
+  }
+  .q-title{
+    font-size:1.28rem;
+    line-height:1.35;
+    font-weight:700;
+    margin:0 0 6px;
+  }
+  .q-prompt{
+    font-size:0.9rem;
+    line-height:1.45;
+    color:var(--muted);
+    font-style:italic;
+    margin:0 0 20px;
+  }
+  .q-spacer{ margin-bottom:22px; }
+
+  .options{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .option{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    width:100%;
+    text-align:left;
+    padding:16px 18px;
+    font-size:1.02rem;
+    line-height:1.35;
+    font-family:inherit;
+    color:var(--text);
+    background:#fff;
+    border:1.5px solid var(--border);
+    border-radius:var(--radius-md);
+    cursor:pointer;
+    transition:background 120ms ease, border-color 120ms ease, transform 80ms ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .option:active{ transform:scale(0.98); }
+  .option:hover{ border-color:#c6cdd4; }
+  .option.selected{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:#fff;
+  }
+  .option .tick{
+    flex:0 0 auto;
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    border:2px solid #cfd5db;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:13px;
+    color:transparent;
+    background:transparent;
+    transition:all 120ms ease;
+  }
+  .option.selected .tick{
+    border-color:#fff;
+    background:#fff;
+    color:var(--accent);
+  }
+
+  .primary-btn{
+    display:block;
+    width:100%;
+    margin-top:20px;
+    padding:17px 20px;
+    font-size:1.02rem;
+    font-weight:700;
+    font-family:inherit;
+    color:#fff;
+    background:var(--accent);
+    border:none;
+    border-radius:var(--radius-md);
+    cursor:pointer;
+    transition:background 120ms ease, transform 80ms ease;
+  }
+  .primary-btn:active{ transform:scale(0.985); }
+  .primary-btn:disabled{
+    background:#d3d8dd;
+    color:#98a0aa;
+    cursor:not-allowed;
+  }
+  .secondary-btn{
+    display:block;
+    width:100%;
+    margin-top:12px;
+    padding:15px 20px;
+    font-size:0.98rem;
+    font-weight:600;
+    font-family:inherit;
+    color:var(--accent-dark);
+    background:#e4efee;
+    border:none;
+    border-radius:var(--radius-md);
+    cursor:pointer;
+  }
+
+  textarea.text-input{
+    width:100%;
+    min-height:150px;
+    padding:16px;
+    font-size:1rem;
+    font-family:inherit;
+    color:var(--text);
+    border:1.5px solid var(--border);
+    border-radius:var(--radius-md);
+    resize:vertical;
+  }
+  textarea.text-input:focus{ outline:2px solid var(--accent); outline-offset:1px; }
+
+  .placeholder-card{
+    border:1.5px dashed #c9b98a;
+    background:#fbf6e9;
+    border-radius:var(--radius-md);
+    padding:18px 18px 20px;
+  }
+  .placeholder-tag{
+    display:inline-block;
+    font-size:0.68rem;
+    font-weight:800;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:#8a6a1a;
+    background:#f1e2b6;
+    padding:4px 9px;
+    border-radius:999px;
+    margin-bottom:10px;
+  }
+  .placeholder-text{
+    font-size:0.94rem;
+    line-height:1.5;
+    color:#5a4c2c;
+    margin:0;
+  }
+
+  /* ---------- Summary screen ---------- */
+  .summary-heading{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:4px;
+  }
+  .check-badge{
+    width:34px;height:34px;border-radius:50%;
+    background:var(--accent);
+    color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.1rem;
+    flex:0 0 auto;
+  }
+  .summary-time{
+    font-size:0.9rem;
+    color:var(--muted);
+    margin:10px 0 20px;
+  }
+  .summary-time strong{ color:var(--text); }
+  pre.summary-block{
+    margin-top:22px;
+    background:#f6f7f9;
+    border:1px solid var(--border);
+    border-radius:var(--radius-md);
+    padding:18px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:0.8rem;
+    line-height:1.55;
+    white-space:pre-wrap;
+    word-break:break-word;
+    max-height:48vh;
+    overflow-y:auto;
+    color:#20262f;
+  }
+  .copy-confirm{
+    font-size:0.82rem;
+    color:var(--accent-dark);
+    font-weight:600;
+    margin-top:8px;
+    min-height:1.1em;
+  }
+
+  /* ---------- Footer / dev panel ---------- */
+  .app-footer{
+    text-align:center;
+    padding:10px 16px 18px;
+  }
+  .dev-link{
+    background:none;
+    border:none;
+    color:var(--muted-2);
+    font-size:0.74rem;
+    cursor:pointer;
+    text-decoration:underline;
+    font-family:inherit;
+  }
+  .dev-panel{
+    position:fixed;
+    left:0; right:0; bottom:0;
+    max-height:45vh;
+    background:#161b22;
+    color:#c9d1d9;
+    border-top:1px solid #2a313b;
+    padding:14px 16px 18px;
+    display:none;
+    flex-direction:column;
+    box-shadow:0 -8px 24px rgba(0,0,0,0.25);
+  }
+  .dev-panel.open{ display:flex; }
+  .dev-panel-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:8px;
+  }
+  .dev-panel-head span{ font-size:0.78rem; font-weight:700; letter-spacing:0.03em; color:#9fb3c8; }
+  .dev-panel-head button{
+    background:none;border:none;color:#9fb3c8;font-size:0.85rem;cursor:pointer;
+  }
+  .dev-panel pre{
+    margin:0;
+    overflow:auto;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:0.72rem;
+    line-height:1.5;
+    white-space:pre-wrap;
+    word-break:break-word;
+  }
+
+  @media (min-width:640px){
+    .card{ max-width:480px; padding:38px 34px 32px; }
+    .stage{ padding:24px; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+
+  <header class="topbar">
+    <div class="campaign">
+      Falls from height, Q2 focused assessment
+      <small>Inspector KWET &middot; mockup</small>
+    </div>
+    <div class="timer-badge hidden" id="timerBadge">0:00</div>
+  </header>
+
+  <div class="progress-wrap" id="progressWrap">
+    <div class="progress-text" id="progressText">Question 1 of 19</div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+  </div>
+
+  <main class="stage">
+    <div class="card" id="card"><!-- rendered by JS --></div>
+  </main>
+
+  <footer class="app-footer">
+    <button class="dev-link" id="devToggle" type="button">Dev panel</button>
+  </footer>
+
+  <div class="dev-panel" id="devPanel">
+    <div class="dev-panel-head">
+      <span>ANSWER STATE (JSON)</span>
+      <button id="devClose" type="button">Close</button>
+    </div>
+    <pre id="devJson"></pre>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---------------------------------------------------------------
+  // Question set, transcribed verbatim from section 4 of
+  // 260805_FFH_KWET_draft_question_set.md
+  // ---------------------------------------------------------------
+  var STEPS = [
+    {
+      id:"q1", section:"Site context", type:"single", core:true,
+      title:"What kind of construction activity is being undertaken at the site?",
+      options:[
+        "New build, including site preparation",
+        "Maintenance or renovation",
+        "Demolition",
+        "Other"
+      ],
+      trigger:function(){ return true; }
+    },
+    {
+      id:"q2", section:"Site context", type:"single", core:true,
+      title:"What kind of building or structure?",
+      options:[
+        "Residential, up to and including 2 full storeys",
+        "Residential, 3 storeys",
+        "Residential, more than 3 storeys",
+        "Non residential",
+        "Other"
+      ],
+      trigger:function(){ return true; }
+    },
+    {
+      id:"q3", section:"Site context", type:"single", core:true,
+      title:"Main activity of the PCBU being assessed",
+      options:[
+        "Building construction",
+        "Roofing",
+        "Painting and decorating",
+        "Electrical services",
+        "Plumbing",
+        "HVAC",
+        "Scaffolding erection and dismantling",
+        "Another construction service",
+        "Another sector"
+      ],
+      trigger:function(){ return true; }
+    },
+    {
+      id:"q4", section:"Site context", type:"single", core:true,
+      title:"Involvement of other PCBUs",
+      options:[
+        "The PCBU assessed is the only one on site for the whole project",
+        "The PCBU assessed is the only one on site now, but others will work here during the project",
+        "Multiple PCBUs are on site now",
+        "Unable to determine"
+      ],
+      trigger:function(){ return true; }
+    },
+    {
+      id:"q5", section:"Site context", type:"placeholder", core:true,
+      title:"Site location",
+      placeholderText:"Decision needed. Can this pull through automatically from ATLAS, or does the inspector enter it? We need it to break out Auckland. See section 6.",
+      trigger:function(){ return true; }
+    },
+    {
+      id:"q6", section:"Fall from height risks present", type:"multi", core:true,
+      title:"What fall from height risks are present on this site?",
+      prompt:"Think about the whole site and the whole job, not just what is happening in front of you right now.",
+      options:[
+        "Work accessing the exterior of a building or structure, including roof",
+        "Work on the inside of a building with exposure to internal voids or openings",
+        "Work on or around potentially fragile surfaces, for example skylights, brittle roofing, translucent panels, asbestos cement sheet",
+        "Excavations, trenches or holes",
+        "Work from a ladder or step ladder",
+        "Another fall from height risk (free text)",
+        "No fall from height risk present at the time of assessment"
+      ],
+      trigger:function(){ return true; }
+    },
+    {
+      id:"q7", section:"Risk identification and planning", type:"single", core:true,
+      title:"Which best describes the PCBU's identification of fall from height risks, based on the information available through the assessment?",
+      options:[
+        "Adequate identification of foreseeable risks",
+        "Partly identified, gaps present",
+        "Inadequate identification",
+        "Not enough information to judge"
+      ],
+      trigger:function(){ return true; }
+    },
+    {
+      id:"q8", section:"Risk identification and planning", type:"single", core:true,
+      title:"What form does the fall risk planning take?",
+      prompt:"If they say they have a plan, ask to see it, and ask whether it covers the task happening today.",
+      options:[
+        "Written plan, specific to this site and this work",
+        "Written plan, but generic or not matched to this site",
+        "Verbal direction only",
+        "Nothing in place",
+        "Unable to determine"
+      ],
+      trigger:function(){ return true; }
+    },
+    {
+      id:"q9", section:"Work as done, access and controls", type:"multi", core:true,
+      title:"What equipment is in use for access and fall control at the time of the assessment?",
+      options:[
+        "Ladder or step ladder",
+        "Fixed scaffolding",
+        "Mobile scaffolding",
+        "EWP",
+        "Edge protection",
+        "Covers, barriers or physical protection over voids or fragile surfaces",
+        "Safety nets",
+        "Harness and fall arrest",
+        "Another type of equipment (free text)",
+        "None in use"
+      ],
+      trigger:function(){ return true; }
+    },
+    {
+      id:"q10", section:"Work as done, access and controls", type:"multi", core:true,
+      title:"Was other access equipment available on site but not used for this task?",
+      options:[
+        "Ladder or step ladder",
+        "Fixed scaffolding",
+        "Mobile scaffolding",
+        "EWP",
+        "Other (free text)",
+        "Nothing else available on site",
+        "Unable to determine"
+      ],
+      trigger:function(){ return true; }
+    },
+    {
+      id:"q11", section:"Work as done, access and controls", type:"single", core:true,
+      title:"Does the access equipment in use suit the task?",
+      options:[
+        "Suits the task",
+        "A ladder is being used where a platform or scaffold would suit the task",
+        "Another mismatch between access and task (free text)",
+        "Unable to determine"
+      ],
+      trigger:function(){ return true; }
+    },
+    {
+      id:"q12", section:"Work as done, access and controls", type:"single", core:true,
+      title:"Was the access choice planned before work started, or decided on the day?",
+      options:[
+        "Planned in advance",
+        "Decided on the day",
+        "Unable to determine"
+      ],
+      trigger:function(){ return true; }
+    },
+    {
+      id:"q13", section:"Work as done, access and controls", type:"multi", core:false,
+      title:"What reason was given for the access choice?",
+      options:[
+        "Time pressure, or the task seemed quick",
+        "Equipment not available",
+        "Cost",
+        "Habit or usual practice",
+        "No reason given",
+        "Other (free text)"
+      ],
+      trigger:function(a){
+        return a.q11 === "A ladder is being used where a platform or scaffold would suit the task" ||
+               a.q11 === "Another mismatch between access and task (free text)" ||
+               a.q12 === "Decided on the day";
+      }
+    },
+    {
+      id:"q14", section:"Transitional and short duration tasks", type:"single", core:true,
+      title:"What stage of work was being done at the time of the assessment?",
+      options:[
+        "Main build work",
+        "Setting up or installing access",
+        "Dismantling or removing access",
+        "Finishing or clean up",
+        "A short, unplanned or one off task",
+        "Unable to determine"
+      ],
+      trigger:function(){ return true; }
+    },
+    {
+      id:"q15", section:"Transitional and short duration tasks", type:"single", core:true,
+      title:"Were fall controls in place for the task happening at the time, including short jobs?",
+      prompt:"Does the risk assessment cover these moments, or only the main build?",
+      options:[
+        "Controls in place and matched to the task",
+        "Controls present but weakened, removed or incomplete",
+        "No controls in place",
+        "Not applicable, no exposure at the time",
+        "Unable to determine"
+      ],
+      trigger:function(){ return true; }
+    },
+    {
+      id:"q16", section:"Fragile surfaces and voids", type:"single", core:false,
+      title:"How are fragile surfaces, roofs or voids being managed?",
+      options:[
+        "Physically covered, secured or barriered",
+        "Marked or signposted only",
+        "Verbal warning only",
+        "Nothing in place",
+        "Unable to determine"
+      ],
+      trigger:function(a){
+        var r = a.q6 || [];
+        return r.indexOf("Work on the inside of a building with exposure to internal voids or openings") !== -1 ||
+               r.indexOf("Work on or around potentially fragile surfaces, for example skylights, brittle roofing, translucent panels, asbestos cement sheet") !== -1;
+      }
+    },
+    {
+      id:"q17", section:"Scaffolding", type:"single", core:false,
+      title:"Is the scaffold over 5 metres?",
+      options:["Yes","No","Unable to determine"],
+      trigger:function(a){ return (a.q9 || []).indexOf("Fixed scaffolding") !== -1; }
+    },
+    {
+      id:"q18", section:"Scaffolding", type:"single", core:false,
+      title:"Is the scaffold inspection record current?",
+      options:["Yes, current","Out of date","No record available","Unable to determine"],
+      trigger:function(a){ return (a.q9 || []).indexOf("Fixed scaffolding") !== -1; }
+    },
+    {
+      id:"q19", section:"Scaffolding", type:"single", core:false,
+      title:"Has the subcontractor using the scaffold done their own check before use?",
+      options:[
+        "Yes, and can describe or show it",
+        "No, relying on the Certificate of Competence or the head contractor",
+        "Unable to determine"
+      ],
+      trigger:function(a){
+        return (a.q9 || []).indexOf("Fixed scaffolding") !== -1 && a.q4 === "Multiple PCBUs are on site now";
+      }
+    },
+    {
+      id:"q20", section:"Control of risk", type:"single", core:true,
+      title:"Which best describes the PCBU's control of fall from height risks, based on the information available through the assessment?",
+      options:[
+        "Adequate control of foreseeable risks",
+        "Partly controlled, gaps present",
+        "Inadequate control",
+        "Not enough information to judge"
+      ],
+      trigger:function(){ return true; }
+    },
+    {
+      id:"q21", section:"Overlapping duties and supervision", type:"single", core:false,
+      title:"Is it clear who is responsible for managing fall risk on site today?",
+      options:[
+        "Yes, a named person, and workers spoken to know who it is",
+        "Yes, a named person, but workers spoken to did not know who it is",
+        "No one clearly responsible",
+        "Unable to determine"
+      ],
+      trigger:function(a){
+        return a.q4 === "Multiple PCBUs are on site now" ||
+               a.q4 === "The PCBU assessed is the only one on site now, but others will work here during the project";
+      }
+    },
+    {
+      id:"q22", section:"Overlapping duties and supervision", type:"single", core:false,
+      title:"Is anyone checking what other trades or subcontractors are doing at height?",
+      prompt:"A toolbox talk or a group chat describes an arrangement. Ask what happened the last time something was wrong.",
+      options:[
+        "Yes, checks are happening and can be described or evidenced",
+        "Arrangements described, but no evidence checks actually happen",
+        "No monitoring happening",
+        "Unable to determine"
+      ],
+      trigger:function(a){ return a.q4 === "Multiple PCBUs are on site now"; }
+    },
+    {
+      id:"q23", section:"Overlapping duties and supervision", type:"single", core:true,
+      title:"Was site management or supervision present at the time of the assessment?",
+      options:["Yes","No","Unable to determine"],
+      trigger:function(){ return true; }
+    },
+    {
+      id:"q24", section:"Worker understanding", type:"single", core:true,
+      title:"Based on talking to workers, how well do they understand the fall risks and controls for their work?",
+      options:[
+        "Good understanding of the risks and the controls",
+        "Some understanding, gaps present",
+        "Little or no understanding",
+        "No workers available to speak to"
+      ],
+      trigger:function(){ return true; }
+    },
+    {
+      id:"q25", section:"Worker understanding", type:"single", core:false,
+      title:"Do workers from other businesses on site understand the fall risks and controls?",
+      options:[
+        "Good understanding of the risks and the controls",
+        "Some understanding, gaps present",
+        "Little or no understanding",
+        "No workers from other businesses available to speak to"
+      ],
+      trigger:function(a){ return a.q4 === "Multiple PCBUs are on site now"; }
+    },
+    {
+      id:"q26", section:"What the inspector did", type:"multi", core:true,
+      title:"What action was taken?",
+      options:[
+        "No action needed",
+        "Verbal direction",
+        "Guidance shared",
+        "Letter",
+        "Improvement notice",
+        "Prohibition notice",
+        "Referral or escalation (LBP complaint, Site Safe, other)"
+      ],
+      trigger:function(){ return true; }
+    },
+    {
+      id:"q27", section:"What the inspector did", type:"placeholder", core:false,
+      title:"What guidance was provided?",
+      placeholderText:"Decision needed. A dropdown of 20 guidance documents will not work on a phone. Suggest a short list of the five most used for falls from height, plus “other”.",
+      trigger:function(a){ return (a.q26 || []).indexOf("Guidance shared") !== -1; }
+    },
+    {
+      id:"q28", section:"What the inspector did", type:"text", core:true,
+      title:"Anything else significant on site that these questions did not cover?",
+      trigger:function(){ return true; }
+    }
+  ];
+
+  var STEP_BY_ID = {};
+  STEPS.forEach(function(s){ STEP_BY_ID[s.id] = s; });
+
+  // ---------------------------------------------------------------
+  // State
+  // ---------------------------------------------------------------
+  var answers = {};
+  var history = [];
+  var currentStepId = STEPS[0].id;
+  var startTime = null;
+  var endTime = null;
+  var timerInterval = null;
+  var finished = false;
+
+  var cardEl = document.getElementById("card");
+  var progressText = document.getElementById("progressText");
+  var progressFill = document.getElementById("progressFill");
+  var progressWrap = document.getElementById("progressWrap");
+  var timerBadge = document.getElementById("timerBadge");
+  var devPanel = document.getElementById("devPanel");
+  var devJson = document.getElementById("devJson");
+
+  function visibleSteps(){
+    return STEPS.filter(function(s){ return s.trigger(answers); });
+  }
+
+  function startTimerIfNeeded(){
+    if (startTime !== null) return;
+    startTime = Date.now();
+    timerBadge.classList.remove("hidden");
+    timerInterval = setInterval(updateTimerBadge, 1000);
+    updateTimerBadge();
+  }
+
+  function updateTimerBadge(){
+    var elapsed = Date.now() - startTime;
+    timerBadge.textContent = formatDuration(elapsed);
+  }
+
+  function formatDuration(ms){
+    var totalSeconds = Math.floor(ms / 1000);
+    var m = Math.floor(totalSeconds / 60);
+    var s = totalSeconds % 60;
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  // ---------------------------------------------------------------
+  // Navigation
+  // ---------------------------------------------------------------
+  function advance(){
+    history.push(currentStepId);
+    var vis = visibleSteps();
+    var idx = vis.findIndex(function(s){ return s.id === currentStepId; });
+    var next = vis[idx + 1];
+    if (next){
+      currentStepId = next.id;
+      render();
+    } else {
+      finish();
+    }
+  }
+
+  function goBack(){
+    if (history.length === 0) return;
+    currentStepId = history.pop();
+    render();
+  }
+
+  function finish(){
+    finished = true;
+    endTime = Date.now();
+    if (timerInterval){ clearInterval(timerInterval); timerInterval = null; }
+    renderSummary();
+    updateProgress(true);
+    updateDevPanel();
+  }
+
+  function resetAll(){
+    answers = {};
+    history = [];
+    currentStepId = STEPS[0].id;
+    startTime = null;
+    endTime = null;
+    finished = false;
+    if (timerInterval){ clearInterval(timerInterval); timerInterval = null; }
+    timerBadge.classList.add("hidden");
+    timerBadge.textContent = "0:00";
+    progressWrap.style.display = "";
+    render();
+  }
+
+  // ---------------------------------------------------------------
+  // Rendering
+  // ---------------------------------------------------------------
+  function updateProgress(isSummary){
+    if (isSummary){
+      progressWrap.style.display = "none";
+      return;
+    }
+    progressWrap.style.display = "";
+    var vis = visibleSteps();
+    var idx = vis.findIndex(function(s){ return s.id === currentStepId; });
+    var total = vis.length;
+    var pos = idx + 1;
+    progressText.textContent = "Question " + pos + " of " + total;
+    progressFill.style.width = (pos / total * 100) + "%";
+  }
+
+  function el(tag, attrs, children){
+    var node = document.createElement(tag);
+    attrs = attrs || {};
+    Object.keys(attrs).forEach(function(k){
+      if (k === "class") node.className = attrs[k];
+      else if (k === "text") node.textContent = attrs[k];
+      else if (k.indexOf("on") === 0 && typeof attrs[k] === "function") node.addEventListener(k.slice(2), attrs[k]);
+      else node.setAttribute(k, attrs[k]);
+    });
+    (children || []).forEach(function(c){ if (c) node.appendChild(c); });
+    return node;
+  }
+
+  function render(){
+    if (finished) return;
+    startTimerIfNeededSafe();
+    var step = STEP_BY_ID[currentStepId];
+    cardEl.innerHTML = "";
+
+    var backBtn = el("button", {
+      class:"back-btn", type:"button",
+      onclick: goBack
+    }, []);
+    backBtn.textContent = "‹ Back";
+    if (history.length === 0) backBtn.setAttribute("disabled", "disabled");
+    cardEl.appendChild(backBtn);
+
+    cardEl.appendChild(el("div", { class:"eyebrow", text: step.section }));
+    cardEl.appendChild(el("h2", { class:"q-title", text: step.title }));
+
+    if (step.prompt){
+      cardEl.appendChild(el("p", { class:"q-prompt", text: step.prompt }));
+    }
+
+    if (step.type === "single"){
+      renderSingle(step);
+    } else if (step.type === "multi"){
+      renderMulti(step);
+    } else if (step.type === "text"){
+      renderText(step);
+    } else if (step.type === "placeholder"){
+      renderPlaceholder(step);
+    }
+
+    updateProgress(false);
+    updateDevPanel();
+  }
+
+  function startTimerIfNeededSafe(){
+    // Timer starts on the inspector's first tap, not on page load.
+    // Rendering the first card does not itself count as a tap.
+  }
+
+  function renderSingle(step){
+    if (!step.prompt) cardEl.appendChild(el("div", { class:"q-spacer" }));
+    var wrap = el("div", { class:"options" });
+    step.options.forEach(function(opt){
+      var selected = answers[step.id] === opt;
+      var btn = el("button", {
+        class:"option" + (selected ? " selected" : ""), type:"button",
+        onclick: function(){ chooseSingle(step, opt); }
+      });
+      var tick = el("span", { class:"tick" }); tick.textContent = "✓";
+      var label = el("span"); label.textContent = opt;
+      btn.appendChild(tick); btn.appendChild(label);
+      wrap.appendChild(btn);
+    });
+    cardEl.appendChild(wrap);
+  }
+
+  function chooseSingle(step, opt){
+    startTimerIfNeeded();
+    answers[step.id] = opt;
+    render();
+    setTimeout(function(){
+      if (currentStepId === step.id) advance();
+    }, 250);
+  }
+
+  function renderMulti(step){
+    if (!step.prompt) cardEl.appendChild(el("div", { class:"q-spacer" }));
+    var wrap = el("div", { class:"options" });
+    var current = answers[step.id] || [];
+    step.options.forEach(function(opt){
+      var selected = current.indexOf(opt) !== -1;
+      var btn = el("button", {
+        class:"option" + (selected ? " selected" : ""), type:"button",
+        onclick: function(){ toggleMulti(step, opt); }
+      });
+      var tick = el("span", { class:"tick" }); tick.textContent = "✓";
+      var label = el("span"); label.textContent = opt;
+      btn.appendChild(tick); btn.appendChild(label);
+      wrap.appendChild(btn);
+    });
+    cardEl.appendChild(wrap);
+
+    var nextBtn = el("button", {
+      class:"primary-btn", type:"button",
+      text:"Next",
+      onclick: function(){ advance(); }
+    });
+    if (current.length === 0) nextBtn.disabled = true;
+    cardEl.appendChild(nextBtn);
+  }
+
+  function toggleMulti(step, opt){
+    startTimerIfNeeded();
+    var current = answers[step.id] || [];
+    var idx = current.indexOf(opt);
+    if (idx === -1) current.push(opt); else current.splice(idx, 1);
+    answers[step.id] = current;
+    render();
+  }
+
+  function renderText(step){
+    cardEl.appendChild(el("div", { class:"q-spacer" }));
+    var textarea = el("textarea", { class:"text-input", rows:"5" });
+    textarea.value = answers[step.id] || "";
+    textarea.addEventListener("input", function(){
+      startTimerIfNeeded();
+      answers[step.id] = textarea.value;
+    });
+    cardEl.appendChild(textarea);
+
+    var finishBtn = el("button", {
+      class:"primary-btn", type:"button",
+      text:"Finish assessment",
+      onclick: function(){
+        startTimerIfNeeded();
+        answers[step.id] = textarea.value;
+        advance();
+      }
+    });
+    cardEl.appendChild(finishBtn);
+  }
+
+  function renderPlaceholder(step){
+    var box = el("div", { class:"placeholder-card" });
+    box.appendChild(el("span", { class:"placeholder-tag", text:"Decision needed" }));
+    box.appendChild(el("p", { class:"placeholder-text", text: step.placeholderText }));
+    cardEl.appendChild(box);
+
+    var continueBtn = el("button", {
+      class:"primary-btn", type:"button",
+      text:"Continue",
+      onclick: function(){
+        startTimerIfNeeded();
+        advance();
+      }
+    });
+    cardEl.appendChild(continueBtn);
+  }
+
+  // ---------------------------------------------------------------
+  // Summary screen
+  // ---------------------------------------------------------------
+  function joinOrDash(arr){
+    return (arr && arr.length) ? arr.join("; ") : "—";
+  }
+  function valOrDash(v){
+    return v ? v : "—";
+  }
+
+  function buildSummary(){
+    var vis = visibleSteps();
+    var has = function(id){ return vis.some(function(s){ return s.id === id; }); };
+    var lines = [];
+
+    lines.push("FFH Q2 2026 | Residential Construction | [Region]");
+    lines.push("");
+    lines.push("CONTEXT");
+    lines.push("Activity: " + valOrDash(answers.q1));
+    lines.push("Building: " + valOrDash(answers.q2));
+    lines.push("PCBU main activity: " + valOrDash(answers.q3));
+    lines.push("Other PCBUs on site: " + valOrDash(answers.q4));
+    lines.push("");
+    lines.push("RISKS PRESENT");
+    lines.push(joinOrDash(answers.q6));
+    lines.push("");
+    lines.push("IDENTIFICATION AND PLANNING");
+    lines.push("Risk identification: " + valOrDash(answers.q7));
+    lines.push("Planning: " + valOrDash(answers.q8));
+    lines.push("");
+    lines.push("WORK AS DONE");
+    lines.push("In use: " + joinOrDash(answers.q9));
+    lines.push("Available but not used: " + joinOrDash(answers.q10));
+    lines.push("Access suits task: " + valOrDash(answers.q11));
+    lines.push("Access choice: " + valOrDash(answers.q12));
+    if (has("q13")){
+      lines.push("Reason given: " + joinOrDash(answers.q13));
+    }
+    lines.push("");
+    lines.push("TRANSITIONS");
+    lines.push("Stage of work: " + valOrDash(answers.q14));
+    lines.push("Controls for current task: " + valOrDash(answers.q15));
+
+    if (has("q16")){
+      lines.push("");
+      lines.push("FRAGILE SURFACES AND VOIDS");
+      lines.push("Management: " + valOrDash(answers.q16));
+    }
+
+    if (has("q17") || has("q18") || has("q19")){
+      lines.push("");
+      lines.push("SCAFFOLDING");
+      if (has("q17")) lines.push("Over 5 metres: " + valOrDash(answers.q17));
+      if (has("q18")) lines.push("Inspection record: " + valOrDash(answers.q18));
+      if (has("q19")) lines.push("Subcontractor own check: " + valOrDash(answers.q19));
+    }
+
+    lines.push("");
+    lines.push("CONTROL OF RISK");
+    lines.push(valOrDash(answers.q20));
+    lines.push("");
+    lines.push("OVERLAPPING DUTIES");
+    if (has("q21")) lines.push("Responsibility: " + valOrDash(answers.q21));
+    if (has("q22")) lines.push("Monitoring of other trades: " + valOrDash(answers.q22));
+    lines.push("Supervision present: " + valOrDash(answers.q23));
+    lines.push("");
+    lines.push("WORKER UNDERSTANDING");
+    lines.push("PCBU workers: " + valOrDash(answers.q24));
+    if (has("q25")) lines.push("Other businesses: " + valOrDash(answers.q25));
+    lines.push("");
+    lines.push("ACTION TAKEN");
+    lines.push(joinOrDash(answers.q26));
+    if (has("q27")){
+      lines.push("Guidance: [decision needed — guidance list not yet defined, see section 6.6 of the question set]");
+    }
+    lines.push("");
+    lines.push("INSPECTOR NOTE");
+    lines.push(answers.q28 && answers.q28.trim() ? answers.q28.trim() : "[none recorded]");
+
+    return lines.join("\n");
+  }
+
+  function renderSummary(){
+    cardEl.innerHTML = "";
+
+    var heading = el("div", { class:"summary-heading" });
+    var badge = el("div", { class:"check-badge" }); badge.textContent = "✓";
+    heading.appendChild(badge);
+    heading.appendChild(el("h2", { class:"q-title", text:"Assessment complete" }));
+    cardEl.appendChild(heading);
+
+    var elapsed = (endTime && startTime) ? (endTime - startTime) : 0;
+    var timeLine = el("p", { class:"summary-time" });
+    var strong = el("strong"); strong.textContent = formatDuration(elapsed);
+    timeLine.appendChild(document.createTextNode("Completed in "));
+    timeLine.appendChild(strong);
+    timeLine.appendChild(document.createTextNode(" (mm:ss), timed from first tap to summary."));
+    cardEl.appendChild(timeLine);
+
+    var summaryText = buildSummary();
+
+    var copyBtn = el("button", {
+      class:"primary-btn", type:"button", text:"Copy to clipboard"
+    });
+    var confirmLine = el("div", { class:"copy-confirm" });
+    copyBtn.addEventListener("click", function(){
+      copyToClipboard(summaryText, function(ok){
+        confirmLine.textContent = ok ? "Copied to clipboard." : "Could not copy automatically — select the text below and copy manually.";
+      });
+    });
+    cardEl.appendChild(copyBtn);
+    cardEl.appendChild(confirmLine);
+
+    var startAgainBtn = el("button", {
+      class:"secondary-btn", type:"button", text:"Start again",
+      onclick: resetAll
+    });
+    cardEl.appendChild(startAgainBtn);
+
+    var pre = el("pre", { class:"summary-block" });
+    pre.textContent = summaryText;
+    cardEl.appendChild(pre);
+  }
+
+  function copyToClipboard(text, cb){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ cb(true); }, function(){ fallbackCopy(text, cb); });
+    } else {
+      fallbackCopy(text, cb);
+    }
+  }
+
+  function fallbackCopy(text, cb){
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      cb(!!ok);
+    } catch (e){
+      cb(false);
+    }
+  }
+
+  // ---------------------------------------------------------------
+  // Dev panel
+  // ---------------------------------------------------------------
+  function updateDevPanel(){
+    var vis = visibleSteps();
+    var state = {
+      currentStep: finished ? "(summary)" : currentStepId,
+      visibleStepCount: vis.length,
+      visibleStepIds: vis.map(function(s){ return s.id; }),
+      finished: finished,
+      answers: answers
+    };
+    devJson.textContent = JSON.stringify(state, null, 2);
+  }
+
+  document.getElementById("devToggle").addEventListener("click", function(){
+    devPanel.classList.toggle("open");
+    updateDevPanel();
+  });
+  document.getElementById("devClose").addEventListener("click", function(){
+    devPanel.classList.remove("open");
+  });
+
+  // ---------------------------------------------------------------
+  // Init
+  // ---------------------------------------------------------------
+  render();
+
+})();
+</script>
+
+<!--
+  Build notes (mockup, not part of the source question set):
+
+  - Only lines explicitly labelled "Inspector prompt on screen:" in
+    260805_FFH_KWET_draft_question_set.md are shown as on-screen helper
+    text (Q6, Q8, Q15, Q22). Other italicised text in that file (the Q2
+    storey-split note, the Q13/Q16/Q19 design rationale notes, the Q28
+    note) are author/reviewer annotations, not inspector-facing prompts,
+    so they are not rendered in this tool.
+  - Q5 (site location) and Q27 (guidance provided) are rendered as
+    placeholder decision cards, as instructed, because the source file
+    marks both as "Decision needed" rather than giving a real question.
+    They do not collect data; the summary shows a bracketed placeholder
+    for each.
+  - Options marked "(free text)" within tick-all-that-apply questions
+    (e.g. Q6, Q9, Q10, Q11, Q13) are selectable as single ticked options,
+    matching the option list exactly as written. The source document does
+    not specify a nested free-text field for these, so none was invented.
+  - The ATLAS summary format follows section 8 exactly, with one addition:
+    a SCAFFOLDING heading for Q17-Q19 when triggered. Section 8's own
+    example does not include that heading only because its example
+    scenario has no fixed scaffolding in use, not because the heading was
+    deliberately omitted from the format.
+  - No question wording was reworded. Nothing in the source read awkwardly
+    enough to flag.
+-->
+</body>
+</html>
